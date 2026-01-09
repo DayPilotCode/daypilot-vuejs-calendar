@@ -57,6 +57,11 @@ const onCalTimeRangeSelected = async (args) => {
 }
 
 const onBeforeEventRender = (args) => {
+  if (!args.data.backColor) {
+    args.data.backColor = '#2e78d6' // default color
+    args.data.borderColor = '#0a5cd2'
+  }
+  args.data.fontColor = '#ffffff'
   args.data.backColor += 'cc' // make events semi-transparent
   args.data.areas = [
     {
@@ -138,12 +143,4 @@ onMounted(() => {
 .wrap { display: flex; }
 .left { margin-right: 10px; }
 .content { flex-grow: 1; }
-
-.calendar_default_event_inner {
-  background: #2e78d6;
-  border-color: #0a5cd2;
-  color: white;
-  border-radius: 5px;
-  opacity: 0.9;
-}
 </style>
